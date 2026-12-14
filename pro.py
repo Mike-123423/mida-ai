@@ -36,7 +36,7 @@ st.sidebar.divider()
 menus = ["home","LinearRegression"]
 selected_page = st.sidebar.radio("Menu",menus)
     # if selected_page == "home":
-    st.markdown("""<style>
+st.markdown("""<style>
                 .card{background:linear-gradient(11odeg,#c90012,#ed1724,#b80010);padding: 25px; 
                 border-radius: 25px;margin-bottom:25px;border: 1px solid #ff333;
                 box-shadow: 0 5px 20px rgba(220, 0 , 20 , 0.25);
@@ -44,7 +44,7 @@ selected_page = st.sidebar.radio("Menu",menus)
                 background-position:center;background-repeat: no repeat;padding: 30px;min-height:130px
                 ;border-radius: 20px;border 1px solid #ff3333;}
                 </style>""",unsafe_allow_html=True)
-    st.markdown("""
+st.markdown("""
             <div class="card">
                 <h1> MIDA AI </h1>
                 <p style='font-size:20px'> Michael's Intelligent Banking Data Analyst  AI </p>
