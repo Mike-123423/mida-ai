@@ -50,13 +50,13 @@ st.markdown("""
                 <p style='font-size:20px'> Michael's Intelligent Banking Data Analyst  AI </p>
                 </div>
     """,unsafe_allow_html=True)
-    if selected_page == "home":
+if selected_page == "home":
      st.divider()
      st.subheader("Welcome to Michaels Data Analyst AI (MIDA)")
      st.caption("Choose an option from the side bar")
-    if selected_page == "LinearRegression":
-        st.sidebar.divider()
-        file = st.sidebar.file_uploader("Enter A File",type=["csv","xlsx"])
+if selected_page == "LinearRegression":
+      st.sidebar.divider()
+      file = st.sidebar.file_uploader("Enter A File",type=["csv","xlsx"])
         if file is not None:
             if "df" not in st.session_state:
              st.session_state.df=pd.read_csv(file)
