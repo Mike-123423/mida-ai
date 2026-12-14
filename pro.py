@@ -32,7 +32,7 @@ with st.expander("📜 Privacy Policy & Terms - Click to Read"):
     © 2026 MIDA ai. All rights reserved.
     """)
 if 'paid' not in st.session_state:
-    st.session_state.paid = False
+    st.session_state.paid = True
 
 if not st.session_state.paid:
     st.warning("🔒 Premium - ₦2000 / Month")
