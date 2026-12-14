@@ -15,17 +15,7 @@ import datetime
 
 # --- PAYMENT PAGE LINK ---
 PAYSTACK_LINK = "https://paystack.shop/pay/qag5jj3xra"
-if 'paid' not in st.session_state:
-    st.session_state.paid = True
 
-if not st.session_state.paid:
-    st.warning("🔒 Premium - ₦2000 / Month")
-    st.markdown(f"[💳 CLICK HERE TO PAY ₦2000 NOW]({PAYSTACK_LINK})")
-    if st.button("✅ I Don Pay - Unlock My App"):
-        st.session_state.paid = True
-        st.session_state.expiry = str(datetime.date.today() + datetime.timedelta(days=30))
-        st.rerun()
-    st.stop()
 
 # --- YOUR OLD CODE STARTS FROM HERE --
 # ... rest of your MIDA Ai code ...
