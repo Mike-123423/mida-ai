@@ -51,7 +51,7 @@ if selected_page == "LinearRegression":
       if file.name.endswith(".csv"):
          st.session_state.df.read_csv(file)
       else:
-         st.session_state.df=pd.read_csv(file)
+         st.session_state.df=pd.read_excel(file)
             # dd=st.session_state(df)
          st.write(st.session_state.df.head(10))
       st.session_state.df.drop_duplicates()
