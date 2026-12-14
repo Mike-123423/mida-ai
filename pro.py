@@ -78,29 +78,7 @@ if selected_page == "LinearRegression":
          st.caption("Number of Empty Row In A Column")
          null = st.session_state.df.isnull().sum()
          st.write(null)
-         if null.sum() > 0:
-            opinion = ("yes","no")
-            option=st.selectbox("Do you want to drop empty set or fill empty set",opinion)
-            if option == "yes":
-               clean = st.button("Enter")
-               if clean:
-                  col=st.session_state.df.columns.tolist()
-                  selected_column=st.selectbox("select column to be filterd",col)
-                  rw=st.session_state.df.dropna(subset=col , inplace=True)
-                  info=st.session_state.df.info()
-                  st.write(st.session_state.df[selected_column].isnull().sum())
-                  st.write(st.session_state.df)
-                  st.success("Cleaned successfully")
-            elif option == "no":
-                    # df = st.session_state.df.copy()
-                  col=st.session_state.df.columns.tolist()
-                  selected_column=st.selectbox("select column to be filterd",col)
-                  row_number = st.number_input("Enter row number for replacement",step=1,min_value=0)
-                  value = st.number_input("Enter replacement ",step=0.01,value=0.0)
-                  st.session_state.df = st.session_state.df.reset_index(drop=True)
-                    # fill=null.fillna(value,"NaN")     
-                  st.session_state.df.at[row_number,selected_column] = value
-                  st.write(st.session_state.df)
+        
                     
 
          st.write(null)
