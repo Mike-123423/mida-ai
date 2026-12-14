@@ -55,36 +55,36 @@ if selected_page == "home":
      st.subheader("Welcome to Michaels Data Analyst AI (MIDA)")
      st.caption("Choose an option from the side bar")
 if selected_page == "LinearRegression":
-      st.sidebar.divider()
-      file = st.sidebar.file_uploader("Enter A File",type=["csv","xlsx"])
-        if file is not None:
-            if "df" not in st.session_state:
-             st.session_state.df=pd.read_csv(file)
+   st.sidebar.divider()
+   file = st.sidebar.file_uploader("Enter A File",type=["csv","xlsx"])
+   if file is not None:
+      if "df" not in st.session_state:
+         st.session_state.df=pd.read_csv(file)
             # dd=st.session_state(df)
-             st.write(st.session_state.df.head(10))
-             st.session_state.df.drop_duplicates()
-             st.subheader("Data Summary")
-             st.caption("Statistics")
-             summary=st.session_state.df.describe()
-             st.write(summary)
-             st.caption("Number of Rows$Column")
-             column= st.session_state.df.columns.nunique()
-             row=len(st.session_state.df)
-             rc = {
+          st.write(st.session_state.df.head(10))
+          st.session_state.df.drop_duplicates()
+          st.subheader("Data Summary")
+          st.caption("Statistics")
+          summary=st.session_state.df.describe()
+          st.write(summary)
+          st.caption("Number of Rows$Column")
+          column= st.session_state.df.columns.nunique()
+          row=len(st.session_state.df)
+          rc = {
                 "row":[row],
                 "column":[column]
                 }
-             db=pd.DataFrame(rc)
-             st.write(db)
-             st.caption("Number of Empty Row In A Column")
-             null = st.session_state.df.isnull().sum()
-             st.write(null)
-             if null.sum() > 0:
-                opinion = ("yes","no")
-                option=st.selectbox("Do you want to drop empty set or fill empty set",opinion)
-                if option == "yes":
-                    clean = st.button("Enter")
-                    if clean:
+          db=pd.DataFrame(rc)
+          st.write(db)
+          st.caption("Number of Empty Row In A Column")
+          null = st.session_state.df.isnull().sum()
+          st.write(null)
+          if null.sum() > 0:
+            opinion = ("yes","no")
+            option=st.selectbox("Do you want to drop empty set or fill empty set",opinion)
+               if option == "yes":
+                  clean = st.button("Enter")
+                   if clean:
                         col=st.session_state.df.columns.tolist()
                         selected_column=st.selectbox("select column to be filterd",col)
                         rw=st.session_state.df.dropna(subset=col , inplace=True)
@@ -104,46 +104,46 @@ if selected_page == "LinearRegression":
                     st.write(st.session_state.df)
                     
 
-             st.write(null)
-             st.caption("GRAPH")
-             col=st.session_state.df.columns.tolist()
-             selected_x=st.selectbox("Choose x",col)
+            st.write(null)
+            st.caption("GRAPH")
+           col=st.session_state.df.columns.tolist()
+           selected_x=st.selectbox("Choose x",col)
                     # col=df.columns.tolist()
-             selected_y=st.selectbox("Choose y",col)
-             dd=pd.DataFrame()
-             x = st.session_state.df[[selected_x]]
-             y = st.session_state.df[selected_y]
+           selected_y=st.selectbox("Choose y",col)
+           dd=pd.DataFrame()
+           x = st.session_state.df[[selected_x]]
+           y = st.session_state.df[selected_y]
                     # Enter=st.button("Enter")
                     # if Enter:
-             scatter_chart=st.scatter_chart(st.session_state.df,x=selected_x,y=selected_y)
-             bar=st.bar_chart(st.session_state.df,x=selected_x,y=selected_y)
-             st.line_chart(st.session_state.df,x=selected_x,y=selected_y)
-             st.area_chart(st.session_state.df,x=selected_x,y=selected_y)
-             st.caption("CORRELLATION $ RELATIONSHIP")
-             mat=st.session_state.df.corr()
-             st.write(mat)
+          scatter_chart=st.scatter_chart(st.session_state.df,x=selected_x,y=selected_y)
+          bar=st.bar_chart(st.session_state.df,x=selected_x,y=selected_y)
+          st.line_chart(st.session_state.df,x=selected_x,y=selected_y)
+          st.area_chart(st.session_state.df,x=selected_x,y=selected_y)
+          st.caption("CORRELLATION $ RELATIONSHIP")
+          mat=st.session_state.df.corr()
+          st.write(mat)
                     
                     
                     
                     
-             selected_x=st.multiselect("choose x",st.session_state.df.columns)
-             selected_y=st.selectbox("choose y",st.session_state.df.columns)
+          selected_x=st.multiselect("choose x",st.session_state.df.columns)
+          selected_y=st.selectbox("choose y",st.session_state.df.columns)
                     
-             x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=42)
-             model = LinearRegression()
-             model.fit(x_train,y_train)
-             y_pred = model.predict(x_test)
-             accuracy = r2_score(y_test,y_pred)
-             st.caption("ACCURACY OF MODEL")
-             st.write(accuracy)
-             st.subheader("prediction")
-             data = {}
-             for col in selected_x:
-              data[col] = st.number_input(f"Enter your {col}")
+          x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=42)
+          model = LinearRegression()
+          model.fit(x_train,y_train)
+          y_pred = model.predict(x_test)
+          accuracy = r2_score(y_test,y_pred)
+          st.caption("ACCURACY OF MODEL")
+          st.write(accuracy)
+          st.subheader("prediction")
+          data = {}
+          for col in selected_x:
+             data[col] = st.number_input(f"Enter your {col}")
                     # y_pred=df[[data]]
                     # dc = pd.DataFrame(data)
-             submit = st.button("submit")
-             if submit:
+          submit = st.button("submit")
+          if submit:
               dc = pd.DataFrame([data])
               dc = dc.reindex(columns=model.feature_names_in_, fill_value= 0)
               y_pred = model.predict(dc)
