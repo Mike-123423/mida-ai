@@ -53,25 +53,25 @@ if selected_page == "LinearRegression":
          st.session_state.df=pd.read_csv(file)
       if st.session_state.df is not None:
             # dd=st.session_state(df)
-          st.write(st.session_state.df.head(10))
-         st.session_state.df.drop_duplicates()
-         st.subheader("Data Summary")
-         st.caption("Statistics")
-         summary=st.session_state.df.describe()
-         st.write(summary)
-         st.caption("Number of Rows$Column")
-         column= st.session_state.df.columns.nunique()
-         row=len(st.session_state.df)
-         rc = {
+         st.write(st.session_state.df.head(10))
+      st.session_state.df.drop_duplicates()
+      st.subheader("Data Summary")
+      st.caption("Statistics")
+      summary=st.session_state.df.describe()
+      st.write(summary)
+      st.caption("Number of Rows$Column")
+      column= st.session_state.df.columns.nunique()
+      row=len(st.session_state.df)
+      rc = {
                 "row":[row],
                 "column":[column]
                 }
-         db=pd.DataFrame(rc)
-         st.write(db)
-         st.caption("Number of Empty Row In A Column")
-         null = st.session_state.df.isnull().sum()
-         st.write(null)
-         st.session_state.df.dropna()
+      db=pd.DataFrame(rc)
+      st.write(db)
+      st.caption("Number of Empty Row In A Column")
+      null = st.session_state.df.isnull().sum()
+      st.write(null)
+      st.session_state.df.dropna()
          
         
                     
