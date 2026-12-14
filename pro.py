@@ -84,14 +84,14 @@ if selected_page == "LinearRegression":
             option=st.selectbox("Do you want to drop empty set or fill empty set",opinion)
             if option == "yes":
                clean = st.button("Enter")
-                  if clean:
-                     col=st.session_state.df.columns.tolist()
-                     selected_column=st.selectbox("select column to be filterd",col)
-                     rw=st.session_state.df.dropna(subset=col , inplace=True)
-                     info=st.session_state.df.info()
-                     st.write(st.session_state.df[selected_column].isnull().sum())
-                     st.write(st.session_state.df)
-                     st.success("Cleaned successfully")
+               if clean:
+                  col=st.session_state.df.columns.tolist()
+                  selected_column=st.selectbox("select column to be filterd",col)
+                  rw=st.session_state.df.dropna(subset=col , inplace=True)
+                  info=st.session_state.df.info()
+                  st.write(st.session_state.df[selected_column].isnull().sum())
+                  st.write(st.session_state.df)
+                  st.success("Cleaned successfully")
             elif option == "no":
                     # df = st.session_state.df.copy()
                   col=st.session_state.df.columns.tolist()
