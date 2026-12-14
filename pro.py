@@ -47,11 +47,11 @@ if selected_page == "LinearRegression":
    st.sidebar.divider()
    file = st.sidebar.file_uploader("Enter A File",type=["csv","xlsx"])
    if file is not None:
+     if st.session_state.df is None:
       if file.name.endswith(".csv"):
          st.session_state.df.read_csv(file)
       else:
          st.session_state.df=pd.read_csv(file)
-      if st.session_state.df is not None:
             # dd=st.session_state(df)
          st.write(st.session_state.df.head(10))
       st.session_state.df.drop_duplicates()
