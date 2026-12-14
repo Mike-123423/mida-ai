@@ -15,7 +15,22 @@ import datetime
 
 # --- PAYMENT PAGE LINK ---
 PAYSTACK_LINK = "https://paystack.shop/pay/qag5jj3xra"
+with st.expander("📜 Privacy Policy & Terms - Click to Read"):
+    st.write("""
+    **Privacy Policy - MIDA ai**
 
+    **1. What we collect:** We do not collect your password or bank details. Paystack handles all payments securely.
+
+    **2. Session Protection:** Your access is for this session only. If you close, leave or refresh the page, your access will expire and you will need to pay again. This is to protect you and prevent sharing.
+
+    **3. No Sharing:** Do not share your unlocked session. MIDA ai is for one user per payment.
+
+    **4. Data:** We do not sell your data. We do not share your information with anybody.
+
+    **5. Refund:** Payment is for this session only. No refund after you don unlock.
+
+    © 2026 MIDA ai. All rights reserved.
+    """)
 if 'paid' not in st.session_state:
     st.session_state.paid = False
 
