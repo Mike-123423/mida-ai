@@ -72,7 +72,7 @@ if selected_page == "LinearRegression":
          null = st.session_state.df.isnull().sum()
          st.write(null)
          st.session_state.df.dropna()
-         st.session_state.df.drop_duplicates()
+         
         
                     
 
