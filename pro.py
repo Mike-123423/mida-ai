@@ -30,11 +30,11 @@ if not st.session_state.paid:
 
 # --- YOUR OLD CODE STARTS FROM HERE --
 # ... rest of your MIDA Ai code ...
-    st.container()
-    st.sidebar.title("Navigation")
-    st.sidebar.divider()
-    menus = ["home","LinearRegression"]
-    selected_page = st.sidebar.radio("Menu",menus)
+st.container()
+st.sidebar.title("Navigation")
+st.sidebar.divider()
+menus = ["home","LinearRegression"]
+selected_page = st.sidebar.radio("Menu",menus)
     # if selected_page == "home":
     st.markdown("""<style>
                 .card{background:linear-gradient(11odeg,#c90012,#ed1724,#b80010);padding: 25px; 
