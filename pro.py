@@ -76,52 +76,52 @@ if selected_page == "LinearRegression":
         
                     
 
-         st.write(null)
-         st.caption("GRAPH")
-         col=st.session_state.df.columns.tolist()
-         selected_x=st.selectbox("Choose x",col)
+      st.write(null)
+      st.caption("GRAPH")
+      col=st.session_state.df.columns.tolist()
+      selected_x=st.selectbox("Choose x",col)
                     # col=df.columns.tolist()
-         selected_y=st.selectbox("Choose y",col)
-         dd=pd.DataFrame()
-         x = st.session_state.df[[selected_x]]
-         y = st.session_state.df[selected_y]
+      selected_y=st.selectbox("Choose y",col)
+      dd=pd.DataFrame()
+      x = st.session_state.df[[selected_x]]
+      y = st.session_state.df[selected_y]
                     # Enter=st.button("Enter")
                     # if Enter:
-         scatter_chart=st.scatter_chart(st.session_state.df,x=selected_x,y=selected_y)
-         bar=st.bar_chart(st.session_state.df,x=selected_x,y=selected_y)
-         st.line_chart(st.session_state.df,x=selected_x,y=selected_y)
-         st.area_chart(st.session_state.df,x=selected_x,y=selected_y)
-         st.caption("CORRELLATION $ RELATIONSHIP")
-         mat=st.session_state.df.corr()
-         st.write(mat)
+      scatter_chart=st.scatter_chart(st.session_state.df,x=selected_x,y=selected_y)
+      bar=st.bar_chart(st.session_state.df,x=selected_x,y=selected_y)
+      st.line_chart(st.session_state.df,x=selected_x,y=selected_y)
+      st.area_chart(st.session_state.df,x=selected_x,y=selected_y)
+      st.caption("CORRELLATION $ RELATIONSHIP")
+      mat=st.session_state.df.corr()
+      st.write(mat)
                     
                     
                     
                     
-         selected_x=st.multiselect("choose x",st.session_state.df.columns)
-         selected_y=st.selectbox("choose y",st.session_state.df.columns)
+      selected_x=st.multiselect("choose x",st.session_state.df.columns)
+      selected_y=st.selectbox("choose y",st.session_state.df.columns)
                     
-         x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=42)
-         model = LinearRegression()
-         model.fit(x_train,y_train)
-         y_pred = model.predict(x_test)
-         accuracy = r2_score(y_test,y_pred)
-         st.caption("ACCURACY OF MODEL")
-         st.write(accuracy)
-         st.subheader("prediction")
-         data = {}
-         for col in selected_x:
-            data[col] = st.number_input(f"Enter your {col}")
+      x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=42)
+      model = LinearRegression()
+      model.fit(x_train,y_train)
+      y_pred = model.predict(x_test)
+      accuracy = r2_score(y_test,y_pred)
+      st.caption("ACCURACY OF MODEL")
+      st.write(accuracy)
+      st.subheader("prediction")
+      data = {}
+      for col in selected_x:
+         data[col] = st.number_input(f"Enter your {col}")
                     # y_pred=df[[data]]
                     # dc = pd.DataFrame(data)
-         submit = st.button("submit")
-         if submit:
-            dc = pd.DataFrame([data])
-            dc = dc.reindex(columns=model.feature_names_in_, fill_value= 0)
-            y_pred = model.predict(dc)
-            st.success(f"prediction:{y_pred}")
-            st.write("Download cleaned File")
-            st.download_button(label="Download here!",data="csv",file_name=file)
+      submit = st.button("submit")
+      if submit:
+         dc = pd.DataFrame([data])
+         dc = dc.reindex(columns=model.feature_names_in_, fill_value= 0)
+         y_pred = model.predict(dc)
+         st.success(f"prediction:{y_pred}")
+         st.write("Download cleaned File")
+         st.download_button(label="Download here!",data="csv",file_name=file)
                 
                 
 
