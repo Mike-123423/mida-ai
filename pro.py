@@ -14,7 +14,7 @@ st.set_page_config(
 import datetime
 
 # --- PAYMENT PAGE LINK ---
-PAYSTACK_LINK = "https://paystack.shop/pay/kys7oyso1y"
+PAYSTACK_LINK = "https://paystack.shop/pay/qag5jj3xra"
 
 if 'paid' not in st.session_state:
     st.session_state.paid = False
