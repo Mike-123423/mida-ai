@@ -153,7 +153,7 @@ if selected_page == "LinearRegression":
                 
                 
 
-    st.divider()
-    st.write("Customer Service")
-    st.link_button("Chat Me on Whatsapp","https://wa.me/2349031493930? text=hello%20Mickypaid%2c%20I%20want%20to%20use%20MIDA")
+st.divider()
+st.write("Customer Service")
+st.link_button("Chat Me on Whatsapp","https://wa.me/2349031493930? text=hello%20Mickypaid%2c%20I%20want%20to%20use%20MIDA")
 
