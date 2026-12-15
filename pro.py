@@ -69,7 +69,7 @@ if selected_page == "LinearRegression":
          null = st.session_state.df.isnull().sum()
          st.write(null)
          st.session_state.df.dropna()
-         numeric_df = st.session_state.df.select.dtypes(include=['number'])
+         numeric_df = st.session_state.df.select_dtypes(include=['number'])
             
            
                        
@@ -96,8 +96,8 @@ if selected_page == "LinearRegression":
                        
                        
                        
-         selected_x=st.multiselect("choose x",st.session_state.df.select.dtypes(include=['number']).columns)
-         selected_y=st.selectbox("choose y",st.session_state.df.select.dtypes(include['number']).columns)
+         selected_x=st.multiselect("choose x",st.session_state.df.select_dtypes(include=['number']).columns)
+         selected_y=st.selectbox("choose y",st.session_state.df.select_dtypes(include['number']).columns)
                        
          x_train,x_test,y_train,y_test = train_test_split(x,y,test_size=0.2,random_state=42)
          model = LinearRegression()
