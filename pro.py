@@ -90,7 +90,7 @@ if selected_page == "LinearRegression":
          st.line_chart(st.session_state.df,x=selected_x,y=selected_y)
          st.area_chart(st.session_state.df,x=selected_x,y=selected_y)
          st.caption("CORRELLATION $ RELATIONSHIP")
-         mat=st.session_state.df.select_dtypes(include=['number']).corr()
+         mat=st.session_state.df.corr()
          st.write(mat)
                        
                        
