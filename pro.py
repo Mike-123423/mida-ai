@@ -119,7 +119,7 @@ if selected_page == "LinearRegression":
             y_pred = model.predict(dc)
             st.success(f"prediction:{y_pred}")
             st.write("Download cleaned File")
-            st.download_button(label="Download here!",data=line,file_name="cleaned_file.csv")
+            st.download_button(label="Download here!",data=file,file_name="cleaned_file.csv")
                 
                 
 
