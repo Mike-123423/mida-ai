@@ -49,6 +49,7 @@ if selected_page == "LinearRegression":
    if file is not None:
        st.session_state.df = pd.read_csv(file)
        if st.session_state.df is not None:
+         db = pd.read_csv(file)
             # dd=st.session_state(df)
          st.write(st.session_state.df.head(10))
          st.session_state.df.drop_duplicates()
@@ -69,7 +70,7 @@ if selected_page == "LinearRegression":
          null = st.session_state.df.isnull().sum()
          st.write(null)
          st.session_state.df.dropna()
-         numeric_df = st.session_state.df.select_dtypes(include=['number'])
+         numeric_df = db.select_dtypes(include=['number'])
             
            
                        
