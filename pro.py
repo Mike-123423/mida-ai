@@ -87,7 +87,7 @@ if selected_page == "LinearRegression":
                        # if Enter:
          scatter_chart=st.scatter_chart(st.session_state.df,x=selected_x,y=selected_y)
          bar=st.bar_chart(st.session_state.df,x=selected_x,y=selected_y)
-         st.line_chart(st.session_state.df,x=selected_x,y=selected_y)
+         line = st.line_chart(st.session_state.df,x=selected_x,y=selected_y)
          st.area_chart(st.session_state.df,x=selected_x,y=selected_y)
          st.caption("CORRELLATION $ RELATIONSHIP")
          mat=st.session_state.df.corr()
@@ -119,7 +119,7 @@ if selected_page == "LinearRegression":
             y_pred = model.predict(dc)
             st.success(f"prediction:{y_pred}")
             st.write("Download cleaned File")
-            st.download_button(label="Download here!",data=file,file_name="cleaned_file.csv")
+            st.download_button(label="Download here!",data=line,file_name="cleaned_file.csv")
                 
                 
 
